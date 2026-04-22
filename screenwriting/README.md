@@ -1,6 +1,6 @@
 # speckit-preset-screenwriting
 
-A [speckit](https://speckit.dev) preset for writing screenplays — features, TV pilots, limited series, and stage scripts. Parallel to the `screenwriting` preset, adapted entirely for Fountain format and screenplay workflow.
+A Speckit preset for writing screenplays — features, TV pilots, limited series, and stage scripts. Parallel to the `screenwriting` preset, adapted entirely for Fountain format and screenplay workflow.
 
 Requires speckit `>=0.5.0`.
 
