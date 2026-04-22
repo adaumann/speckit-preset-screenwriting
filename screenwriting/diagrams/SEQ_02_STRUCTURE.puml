@@ -1,0 +1,40 @@
+@startuml SEQ_02_STRUCTURE
+title Phase 2 — Story Structure: Plan and Supporting Documents
+
+actor Writer
+participant "speckit.plan" as PLAN
+participant "speckit.brainstorm" as BRAIN
+database "spec.md" as SPEC
+database "plan.md" as PLANFILE
+database "Phase 0 Docs" as PHASE0
+
+note over PHASE0
+  Phase 0 supporting documents:
+  - research.md
+  - characters.md (+ individuals)
+  - world-building.md
+  - glossary.md
+  - relationships.md
+  - subplots.md (B/C-story)
+  - locations.md
+  - themes.md
+  - timeline.md
+  - series-bible.md (TV only)
+end note
+
+Writer -> PLAN : /speckit.plan
+PLAN -> SPEC : read (logline, arcs, format,\nact structure, plot requirements)
+PLAN -> PLANFILE : create plan.md\n(act structure, beat sheet,\nscene outline map)
+PLAN -> PHASE0 : generate all Phase 0 docs\n(placeholders with story-specific content)
+PHASE0 --> Writer : Phase 0 docs created
+
+Writer -> BRAIN : /speckit.brainstorm [topic]\n(optional deepening of any Phase 0 doc)
+BRAIN -> PHASE0 : read context
+BRAIN --> Writer : brainstorm questions + insights
+Writer -> BRAIN : /commit
+BRAIN -> PHASE0 : patch topic file
+
+Writer -> PLANFILE : review plan, approve or adjust\nbeat sheet and scene map
+PLANFILE --> Writer : Story structure locked
+
+@enduml

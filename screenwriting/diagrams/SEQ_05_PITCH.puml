@@ -1,0 +1,36 @@
+@startuml SEQ_05_PITCH
+title Phase 5 — Pitch and Submission Preparation
+
+actor Writer
+participant "speckit.synopsis" as SYN
+participant "speckit.coverage" as COV
+participant "speckit.pitch" as PITCH
+participant "speckit.bio" as BIO
+database "synopsis.md" as SYNFILE
+database "coverage.md" as COVFILE
+database "pitch-deck.md" as PITCHFILE
+database "agent-file.md" as AGENTFILE
+
+Writer -> SYN : /speckit.synopsis
+SYN -> SYNFILE : write synopsis.md\n(one-page + full synopsis;\nTV: pilot + season arc)
+SYNFILE --> Writer : Synopsis ready
+
+Writer -> COV : /speckit.coverage
+COV -> COVFILE : write coverage.md\n(industry-format self-coverage:\nlogline, grades, RECOMMEND/CONSIDER/PASS,\ntop strengths and problems)
+COVFILE --> Writer : Coverage report
+
+alt Coverage verdict = PASS
+  Writer -> Writer : return to /speckit.revise\nbefore submission
+end
+
+Writer -> BIO : /speckit.bio
+BIO -> AGENTFILE : write bio to agent-file.md § VIII
+AGENTFILE --> Writer : Writer bio (short + long)
+
+Writer -> PITCH : /speckit.pitch
+PITCH -> SYNFILE : read synopsis
+PITCH -> AGENTFILE : read bio
+PITCH -> PITCHFILE : write pitch-deck.md\n(logline, premise, tone/comps,\ncharacter descriptions, story overview,\nwriter bio, submission tracker)
+PITCHFILE --> Writer : Pitch document ready
+
+@enduml

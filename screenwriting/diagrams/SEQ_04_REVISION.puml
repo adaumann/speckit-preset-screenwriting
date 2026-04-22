@@ -1,0 +1,47 @@
+@startuml SEQ_04_REVISION
+title Phase 4 — Revision and Polish Loop
+
+actor Writer
+participant "speckit.checklist" as CHECK
+participant "speckit.continuity" as CONT
+participant "speckit.pacing" as PACE
+participant "speckit.revise" as REV
+participant "speckit.polish" as POL
+participant "speckit.format" as FMT
+database "checklists/" as CHKDIR
+database "continuity-report.md" as CONTFILE
+database "draft/*.fountain" as DDIR
+
+loop For each drafted scene
+  Writer -> CHECK : /speckit.checklist [SCENE_ID]
+  CHECK -> DDIR : read scene
+  CHECK -> CHKDIR : write checklist\n(FMT/SCN/ACT/DLG/VIS/STR/PGN items)
+  CHKDIR --> Writer : Checklist with PASS/FAIL items
+
+  Writer -> REV : /speckit.revise [SCENE_ID] --from-checklist
+  REV -> DDIR : write _vN+1.fountain\n(address checklist failures)
+  DDIR --> Writer : Revised scene
+end
+
+Writer -> CONT : /speckit.continuity
+CONT -> DDIR : read all scenes
+CONT -> CONTFILE : write continuity report\n(timeline, character state, world rules,\nChekhov tracking, motifs)
+CONTFILE --> Writer : Continuity report
+
+Writer -> REV : /speckit.revise [SCENE_ID] --from-continuity
+REV -> DDIR : write _vN+1.fountain
+DDIR --> Writer : Revised scenes
+
+Writer -> PACE : /speckit.pacing
+PACE -> DDIR : read all scenes
+PACE --> Writer : Macro/micro pacing report\n(act proportions, dead scenes,\ninciting incident timing)
+
+Writer -> POL : /speckit.polish [SCENE_ID]
+POL -> DDIR : write _vN.fountain\n(action compression, verb upgrade,\non-the-nose sweep, voice consistency)
+DDIR --> Writer : Polished scene
+
+Writer -> FMT : /speckit.format
+FMT -> DDIR : read all scenes
+FMT --> Writer : Format report\n(slug lines, action length, parentheticals,\ncharacter cue format, title page)
+
+@enduml

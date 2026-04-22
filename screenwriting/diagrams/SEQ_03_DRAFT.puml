@@ -1,0 +1,38 @@
+@startuml SEQ_03_DRAFT
+title Phase 3 — Pre-Draft and Drafting Loop
+
+actor Writer
+participant "speckit.tasks" as TASKS
+participant "speckit.analyze" as ANALYZE
+participant "speckit.outline" as OUTLINE
+participant "speckit.implement" as IMPL
+participant "speckit.research" as RES
+database "tasks.md" as TFILE
+database "outlines/" as ODIR
+database "draft/*.fountain" as DDIR
+
+Writer -> TASKS : /speckit.tasks
+TASKS -> TFILE : create scene-by-scene task list\n(SCENE_ID, thread, phase, dependencies)
+TFILE --> Writer : Task list ready
+
+Writer -> ANALYZE : /speckit.analyze
+ANALYZE -> TFILE : read
+ANALYZE --> Writer : Pre-draft analysis report\n(act proportions, beat integrity,\nChekhov coverage, B/C-story arcs)
+Writer -> ANALYZE : approve or adjust plan
+
+loop For each scene (or scene group)
+  Writer -> OUTLINE : /speckit.outline [SCENE_ID]
+  OUTLINE -> ODIR : generate outline file\n(status: DRAFT)
+  ODIR --> Writer : Scene outline for review
+  Writer -> ODIR : set status: APPROVED (or SKIP)
+
+  Writer -> IMPL : /speckit.implement [SCENE_ID]
+  IMPL -> ODIR : read outline (gate check)\nfails if status != APPROVED
+  IMPL -> RES : check research.md for scene-relevant findings
+  IMPL -> DDIR : write [SCENE_ID]_[Name].fountain\n(Fountain format, header block)
+  DDIR --> Writer : Scene draft ready
+
+  Writer -> TASKS : /speckit.tasks update\n(mark scene DRAFTED)
+end
+
+@enduml
