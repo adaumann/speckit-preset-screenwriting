@@ -16,8 +16,8 @@ Requires speckit `>=0.5.0`.
 - [Draft File Naming](#draft-file-naming)
 - [Export Requirements](#export-requirements)
 - [Tutorials](#tutorials)
-  - [Writing a Feature Film](#tutorial-writing-a-feature-film)
-  - [Writing a TV Pilot](#tutorial-writing-a-tv-pilot)
+  - [Tutorial: Writing a Feature Film](#tutorial-writing-a-feature-film)
+  - [Tutorial: Writing a TV Pilot](#tutorial-writing-a-tv-pilot)
   - [The Planning Process](#the-planning-process)
   - [Analyze Before You Draft](#analyze-before-you-draft)
   - [Drafting Scenes with Tasks](#drafting-scenes-with-tasks)
@@ -586,6 +586,105 @@ Produces a pitch document containing: logline, series overview (if TV), world de
 
 ---
 
+### Series Workflow
+
+Planning a series from scratch adds one persistent authority document — `series/series-bible.md` — that governs canon, character state, and continuity constraints across all books. Every per-book command reads from it automatically.
+
+#### One-Time Series Setup
+
+Run this once before any individual book is planned:
+
+```
+/speckit.series init
+```
+
+This gathers the series-level parameters interactively:
+
+| Parameter | Purpose |
+|---|---|
+| Series title | Used to pre-fill every book's spec and constitution |
+| Total book count | Can be `open series` if undetermined |
+| Genre + Target audience | Pre-filled into each book's constitution — confirm or override per book |
+| Overarching dramatic question | The series-level spine; must not be fully answered until the final book |
+| Overarching theme | Stated as a question |
+| Series POV strategy | Consistency rule across all books |
+| Series tense | Consistency rule across all books |
+| Series ending contract | What the ending must feel like or resolve — not what happens |
+
+Creates: `series/series-bible.md`
+
+#### Per-Book Cycle
+
+Repeat these steps for every book. The order is fixed — each step feeds the next.
+
+```
+Step 1 — speckit.constitution
+```
+Reads `series/series-bible.md` and pre-fills genre, audience, POV strategy, and tense — you only confirm or override. Set style mode, prose profile, plot structure, and tone.
+
+```
+Step 2 — speckit.specify
+```
+Reads `series/series-bible.md` and pre-fills series title, book position, and opening character states. The story idea is written as a brief shaped by the craft rules from Step 1.
+
+```
+Step 3 — speckit.plan
+```
+Reads both `spec.md` and `constitution.md` (both required). Generates all supporting documents in Phase 0, then builds the beat sheet and scene outline in Phases 1–3. Verifies `series/series-bible.md` and adds the new book entry automatically.
+
+```
+Step 4 — speckit.analyze
+```
+Pre-draft structural alignment check — confirms spec ↔ plan ↔ tasks consistency before any prose is written. Read-only.
+
+Then follow the standard [drafting loop](#drafting-scenes-with-tasks): `outline → implement → checklist → revise → polish`.
+
+#### Between Books
+
+After a book's draft is finalized:
+
+```
+/speckit.series update N
+```
+
+Syncs `series/series-bible.md` with what actually happened in Book N — new world canon, new continuity constraints, resolved threads, and updated character arc closing states that become Book N+1's opening states.
+
+Then, before writing anything for Book N+1:
+
+```
+/speckit.series audit
+```
+
+Cross-script continuity check across all scripts. **This is a mandatory gate** — CRITICAL issues in the series bible must be fixed before the next brief is written. Validates:
+- Character state chain: closing state of Book N must match opening state in Book N+1
+- World canon consistency: every `SC-NNN` rule across all drafts
+- Continuity constraint chain: `STC-NNN` constraints forward from their establishment book
+- Unresolved series threads: open `ST-NNN` items with no pay-off book assigned
+
+Once audit is clean, start the per-book cycle again at Step 1.
+
+#### Full Lifecycle
+
+```
+series init
+    │
+    ▼
+constitution ◄─────────────────────────────────────────────────────────────┐
+    │                                                                        │
+    ▼                                                                        │
+specify                                                                      │
+    │                                                               series audit
+    ▼                                                                        ▲
+plan → analyze                                                               │
+    │                                                               series update
+    ▼                                                                        ▲
+outline → implement → checklist → revise → polish                           │
+    │                                                                        │
+    └──────────────── continuity ─────────────────────────────────────────── ┘
+                           (repeat for each book)
+```
+
+
 ### Export
 
 #### Exporting the Screenplay
@@ -649,21 +748,6 @@ Arc Studio's visual beat board and card interface are genuinely better for write
 **The positioning in one sentence**
 
 Most screenwriting tools are format editors (write it right). This preset is a development system (develop it right, draft it consistently, then format it). That gap is currently underserved. The writers who get the most value are those who've already discovered that raw AI drafting produces incoherent structure at feature or series scale.
----
-
-## Sequence Diagrams
-
-See `diagrams/` for PlantUML sequence diagrams covering each workflow phase:
-
-| File | Phase |
-|---|---|
-| `SEQ_01_DEVELOPMENT.puml` | Development: concept to locked brief |
-| `SEQ_02_STRUCTURE.puml` | Structure: plan and supporting documents |
-| `SEQ_03_DRAFT.puml` | Drafting: tasks, outline gate, implementation |
-| `SEQ_04_REVISION.puml` | Revision: checklist, continuity, polish, format |
-| `SEQ_05_PITCH.puml` | Pitch: synopsis, coverage, pitch document |
-| `SEQ_06_PRODUCTION.puml` | Production: export to Fountain / FDX / PDF |
-
 ---
 
 ## Related Resources
