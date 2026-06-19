@@ -40,7 +40,7 @@ See **[screenwriting/README.md](screenwriting/README.md)** for:
 Requires [Spec Kit](https://github.com/github/spec-kit) >= 0.5.0.
 
 ```bash
-specify preset add --from https://github.com/adaumann/speckit-preset-screenwriting/archive/refs/tags/v1.0.0.zip
+specify preset add --from https://github.com/adaumann/speckit-preset-screenwriting/releases/download/V1.0.0/v1.0.0-import.zip
 ```
 
 Or for local development:
